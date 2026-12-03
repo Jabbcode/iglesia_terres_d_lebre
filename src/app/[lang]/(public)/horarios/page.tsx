@@ -5,6 +5,7 @@ import { Schedule } from "@/components/sections/schedule"
 import { getDictionary } from "@/dictionaries"
 import { locales, type Locale } from "@/lib/i18n/config"
 import { SITE_URL } from "@/lib/constant"
+import { shareMetadata } from "@/lib/share-metadata"
 
 export async function generateMetadata({
   params,
@@ -18,6 +19,10 @@ export async function generateMetadata({
   return {
     title: dict.schedule.title,
     description: dict.schedule.description,
+    ...shareMetadata(dict, {
+      title: dict.schedule.title,
+      description: dict.schedule.description,
+    }),
     alternates: {
       canonical: `${SITE_URL}/${lang}/horarios`,
       languages: Object.fromEntries(

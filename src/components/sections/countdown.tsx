@@ -19,10 +19,18 @@ function calcTimeLeft(target: Date) {
   return { dias, horas, min }
 }
 
+const PLACEHOLDER = "--"
+
+function pad(value: number | undefined): string {
+  return value === undefined ? PLACEHOLDER : String(value).padStart(2, "0")
+}
+
 export function Countdown({ targetDate }: CountdownProps) {
-  const [timeLeft, setTimeLeft] = useState(() =>
-    calcTimeLeft(new Date(targetDate))
-  )
+  // null en el primer render: el HTML prerenderizado (ISR) y la hidratación
+  // deben coincidir; los valores reales se calculan tras montar.
+  const [timeLeft, setTimeLeft] = useState<ReturnType<
+    typeof calcTimeLeft
+  > | null>(null)
 
   useEffect(() => {
     const target = new Date(targetDate)
@@ -43,9 +51,9 @@ export function Countdown({ targetDate }: CountdownProps) {
   }, [targetDate])
 
   const items = [
-    { value: String(timeLeft.dias).padStart(2, "0"), label: "Días" },
-    { value: String(timeLeft.horas).padStart(2, "0"), label: "Horas" },
-    { value: String(timeLeft.min).padStart(2, "0"), label: "Min" },
+    { value: pad(timeLeft?.dias), label: "Días" },
+    { value: pad(timeLeft?.horas), label: "Horas" },
+    { value: pad(timeLeft?.min), label: "Min" },
   ]
 
   return (

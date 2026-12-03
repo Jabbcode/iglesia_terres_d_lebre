@@ -19,9 +19,12 @@
     "phone": "Teléfono",
     "email": "Correo electrónico"
   },
+  "seo": {
+    "ogImageAlt": "Logotipo de la Iglesia Bíblica Terres de l'Ebre sobre una fotografía de un culto"
+  },
   "home": {
-    "title": "Bienvenidos - Iglesia Terres de l'Ebre",
-    "description": "Somos una comunidad de fe ubicada en Terres de l'Ebre",
+    "title": "Iglesia Bíblica en Tortosa y Terres de l'Ebre | Horarios",
+    "description": "Iglesia bíblica cristiana en Tortosa y Terres de l'Ebre. Cultos, estudios bíblicos y actividades para toda la familia. Consulta los horarios y ven a conocernos.",
     "hero": {
       "welcome": "TE ESTÁBAMOS ESPERANDO",
       "title": "Bienvenidos",

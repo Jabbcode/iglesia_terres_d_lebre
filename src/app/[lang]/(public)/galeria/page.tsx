@@ -4,6 +4,7 @@ import { Gallery } from "@/components/sections/gallery"
 import { getDictionary } from "@/dictionaries"
 import { locales, type Locale } from "@/lib/i18n/config"
 import { SITE_URL } from "@/lib/constant"
+import { shareMetadata } from "@/lib/share-metadata"
 import { imagenService } from "@/modules/galeria"
 
 export const revalidate = 86400
@@ -20,6 +21,10 @@ export async function generateMetadata({
   return {
     title: dict.gallery.title,
     description: dict.gallery.description,
+    ...shareMetadata(dict, {
+      title: dict.gallery.title,
+      description: dict.gallery.description,
+    }),
     alternates: {
       canonical: `${SITE_URL}/${lang}/galeria`,
       languages: Object.fromEntries(
