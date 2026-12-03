@@ -11,8 +11,8 @@ export const MIN_CONTRAST = 4.5
 export const OVERLAY_ALPHA = 0.5
 export const CHURCH_NAME = "Iglesia Bíblica Terres de l'Ebre"
 
-const LOGO_WIDTH = 220
-const LOGO_TOP = 160
+const LOGO_WIDTH = 170
+const LOGO_TOP = 165
 const TEXT_TOP = 420
 const TEXT_FONT = "Arial Bold 56"
 const SRGB_MAX = 255
