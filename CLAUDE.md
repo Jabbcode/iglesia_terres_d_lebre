@@ -2,7 +2,7 @@
 
 Sitio web de iglesia cristiana con panel de administración.
 
-**Producción:** https://iglesiabiblicaterresdelebre.es  
+**Producción:** https://www.ibterresdelebre.com  
 **Repo:** https://github.com/Jabbcode/iglesia_terres_d_lebre
 
 ## Contexto del proyecto
@@ -49,3 +49,34 @@ No documentar cada cambio menor — solo lo que un Claude nuevo necesitaría sab
 | `SUPABASE_SERVICE_ROLE_KEY` | Uploads y admin   |
 | `DATABASE_URL`              | Prisma connection |
 | `JWT_SECRET`                | Auth tokens       |
+
+## Verificación
+
+- Tests: `npm test`
+- Lint: `npm run lint`
+- Types: `npx tsc --noEmit`
+- Build: `npm run build`
+- Arranque: `npm run dev`
+
+## Workspace
+
+- Nombre: iglesia-terres
+- Specs: ~/vault/workspaces/iglesia-terres/specs/
+- Flujo SDD: /code-plan → aprobar → /code-implement → /spec-review
+- Bugs: /bugfix (diagnóstico → aprobar → arreglo en rama bugfix/<slug>)
+
+## Notion
+
+- Proyecto: https://app.notion.com/p/30c14748013a80059b6de01bf81026b3
+- Tareas: collection://30c14748-013a-806c-9c52-000b69287cbb
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+
+Rules:
+
+- For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
