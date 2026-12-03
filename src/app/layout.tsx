@@ -6,6 +6,8 @@ import {
   SITE_DESCRIPTION,
   SITE_KEYWORDS,
 } from "@/lib/constant"
+import { OG_IMAGE } from "@/lib/constants/seo"
+import { siteOpenGraph } from "@/lib/share-metadata"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -18,17 +20,12 @@ export const metadata: Metadata = {
   authors: [{ name: IGLESIA_NAME }],
   creator: IGLESIA_NAME,
   openGraph: {
-    type: "website",
-    locale: "es_ES",
-    url: SITE_URL,
-    siteName: IGLESIA_NAME,
-    title: IGLESIA_NAME,
-    description: SITE_DESCRIPTION,
+    ...siteOpenGraph,
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
+        url: OG_IMAGE.path,
+        width: OG_IMAGE.width,
+        height: OG_IMAGE.height,
         alt: `${IGLESIA_NAME} - Comunidad cristiana en Terres de l'Ebre`,
       },
     ],
@@ -37,7 +34,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: IGLESIA_NAME,
     description: SITE_DESCRIPTION,
-    images: ["/og-image.png"],
+    images: [OG_IMAGE.path],
   },
   robots: {
     index: true,

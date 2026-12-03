@@ -19,9 +19,12 @@
     "phone": "Phone",
     "email": "Email"
   },
+  "seo": {
+    "ogImageAlt": "Logo of Iglesia Bíblica Terres de l'Ebre over a photo of a church service"
+  },
   "home": {
-    "title": "Welcome - Terres de l'Ebre Church",
-    "description": "We are a faith community located in Terres de l'Ebre",
+    "title": "Bible Church in Tortosa and Terres de l'Ebre | Services",
+    "description": "Christian Bible church in Tortosa and Terres de l'Ebre. Services, Bible studies and activities for the whole family. Check our schedule and come meet us.",
     "hero": {
       "welcome": "WE WERE WAITING FOR YOU",
       "title": "Welcome",
