@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-03
+
+### FEAT
+* [#154](https://github.com/Jabbcode/iglesia_terres_d_lebre/pull/154) feat(seo): imagen de vista previa y título/descripción de la página de inicio
+### FIXES
+* [#153](https://github.com/Jabbcode/iglesia_terres_d_lebre/pull/153) fix(seo): SITE_URL apunta al dominio de producción
+* [#155](https://github.com/Jabbcode/iglesia_terres_d_lebre/pull/155) fix(home): el contador del próximo servicio ya no desajusta la hidratación (#418)
+### OTROS
+* [#151](https://github.com/Jabbcode/iglesia_terres_d_lebre/pull/151) sync develop con main v1.4.3
+* [#156](https://github.com/Jabbcode/iglesia_terres_d_lebre/pull/156) migrar spec PERF-001 al vault
+
+
 ## [1.4.3] - 2026-09-01
 
 ### REFACTOR
@@ -266,6 +278,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Comparaciones completas
 
+- [v1.4.3...v1.5.0](https://github.com/Jabbcode/iglesia_terres_d_lebre/compare/v1.4.3...v1.5.0)
 - [v1.4.2...v1.4.3](https://github.com/Jabbcode/iglesia_terres_d_lebre/compare/v1.4.2...v1.4.3)
 - [v1.4.1...v1.4.2](https://github.com/Jabbcode/iglesia_terres_d_lebre/compare/v1.4.1...v1.4.2)
 - [v1.4.0...v1.4.1](https://github.com/Jabbcode/iglesia_terres_d_lebre/compare/v1.4.0...v1.4.1)
