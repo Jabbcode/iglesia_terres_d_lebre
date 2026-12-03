@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/constant"
 import { getDictionary } from "@/dictionaries"
 import { locales, type Locale } from "@/lib/i18n/config"
 import { organizationSchema, eventSchema } from "@/lib/json-ld"
+import { shareMetadata } from "@/lib/share-metadata"
 import { eventoService } from "@/modules/eventos"
 import { configService } from "@/modules/config"
 
@@ -22,20 +23,22 @@ export async function generateMetadata({
   const lang = langStr as Locale
   const dict = await getDictionary(lang)
 
+  const { title, description } = dict.home
+
   return {
-    title: dict.home.title,
-    description: dict.home.description,
+    title: { absolute: title },
+    description,
     alternates: {
       canonical: `${SITE_URL}/${lang}`,
       languages: Object.fromEntries(
         locales.map((l) => [l, `${SITE_URL}/${l}`])
       ),
     },
-    openGraph: {
-      title: dict.home.title,
-      description: dict.home.description,
-      url: `${SITE_URL}/${lang}`,
-    },
+    ...shareMetadata(dict, {
+      title,
+      description,
+      openGraph: { title, description, url: `${SITE_URL}/${lang}` },
+    }),
   }
 }
 
