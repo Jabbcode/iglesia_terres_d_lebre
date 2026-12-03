@@ -31,12 +31,17 @@ src/
   lib/
     constants/index.ts   ← PERIODICIDAD, DIAS_SEMANA_OPTIONS, SEMANA_DEL_MES_OPTIONS…
     constants/cache.ts   ← REVALIDATE_24H, STALE_WHILE_REVALIDATE_1H
+    constants/seo.ts     ← OG_IMAGE (ruta y tamaño de public/og-image.jpg)
+    share-metadata.ts    ← shareMetadata(): og:image + tarjeta de X por página; siteOpenGraph
     event-utils.ts       ← calcularProximaOcurrencia, agregarPeriodo (lógica recurrencia)
     rate-limit.ts        ← isRateLimited, recordFailure (in-memory, por IP)
     auth.ts              ← signToken, verifyToken, getSession (JWT via jose)
     json-ld.ts           ← organizationSchema, localBusinessSchema, eventSchema
     prisma.ts
     supabase.ts          ← solo supabaseAdmin (service_role), sin cliente browser
+scripts/                 ← herramientas de desarrollo (no van al build)
+  og-image.ts            ← genera public/og-image.jpg con sharp (contraste, tamaño, EXIF)
+  generate-og-image.ts   ← CLI: `npm run generate:og-image` (exit 1 si falla, sin tocar la imagen previa)
 test/                    ← tests (Vitest), espeja estructura de src/
   lib/
   modules/
